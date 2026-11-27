@@ -1,0 +1,44 @@
+# ESP32-S3 DualStepper
+
+Intended for positioning systems, robotic mechanisms and benchtop automation, the ESP32-S3 DualStepper controls two bipolar stepper motors independently. USB and onboard Wi-Fi/Bluetooth LE support wired or wireless applications. Motion profiles, communication protocols and button/LED functions are defined by firmware.
+
+## Hardware specifications
+
+| Parameter | Specification |
+| --- | --- |
+| Controller | ESP32-S3-WROOM-1-N16R8; dual-core 32-bit Xtensa LX7, up to 240 MHz |
+| Memory | 16 MB Quad SPI flash and 8 MB Octal SPI PSRAM |
+| Wireless | 2.4 GHz Wi-Fi 802.11b/g/n and Bluetooth 5 LE; integrated module PCB antenna |
+| Motor channels | Two two-phase bipolar stepper outputs; one TMC2209-LA-T per motor |
+| Motor control | Separate STEP, DIR, active-low enable, UART configuration and DIAG feedback for each channel |
+| Microstepping | Full-step to 1/256-step resolution via UART; MicroPlyer interpolation to 256 microsteps |
+| Driver features | StealthChop2 quiet drive, SpreadCycle and StallGuard4 load/stall detection; configurable through UART |
+| Nominal phase current | Approximately **1.0 A RMS per phase** at full scale; UART-adjustable; see operating notes |
+| Motor supply | **12 V DC nominal**, supplied separately from USB; common ground with the logic supply |
+| Logic supply | **5 V via USB-C**, converted to 3.3 V by a TPS62162 synchronous buck regulator (1 A IC rating) |
+| Local controls | Four active-low user buttons (SW1–SW4), RESET (SW5), BOOT (SW6) and four active-high red user LEDs |
+| Protection components | Motor input: 3 A fuse, SS54 series diode and SMBJ15A TVS; USB data lines: USBLC6-2SC6 ESD protection |
+| Test access | Pads for 5 V, 3.3 V, ground, BOOT, motor UART/DIAG and LED signals |
+| PCB | **59.25 × 81.00 mm** board outline; two-layer FR-4, 1.6 mm nominal thickness, 35 µm copper per side |
+| Mounting | Four Ø3.2 mm holes for M3 hardware; 50 × 71 mm hole-centre spacing |
+
+Component specifications: [Espressif module datasheet](https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf), [TMC2209 datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/TMC2209_datasheet_rev1.09.pdf), [TPS62162 documentation](https://www.ti.com/product/TPS62162).
+
+## Connections
+
+| Connector | Function / pinout |
+| --- | --- |
+| J1 | USB-C: 5 V logic power; native USB 2.0 full-speed programming, serial communication and JTAG debugging |
+| J2 | Motor power, 2-pin 5.0 mm terminal: **1 = +12 V, 2 = GND** |
+| J3 | Motor 1, driven by U6; 4-pin 3.81 mm terminal: **1 = A2, 2 = A1, 3 = B1, 4 = B2** |
+| J4 | Motor 2, driven by U5; same connector pitch and pinout as J3 |
+
+Pins 1–2 connect to one motor winding; pins 3–4 connect to the other.
+
+## Operating notes
+
+- Current estimate: 0.100 Ω shunts, 15 kΩ / 10 kΩ VREF dividers, `IRUN = 31`, `vsense = 0`, `i_scale_analog = 1` (TMC2209 datasheet sections 9 and 20.2). Keep analog scaling enabled. Continuous current capability depends on cooling, ambient temperature and loading, and requires hardware validation.
+- USB supplies the logic; 12 V supplies the motors. Both are required for motor operation. USB Power Delivery and CC current detection are not implemented; use an adequately rated 5 V USB source.
+- Enable pull-ups keep the drivers disabled while MCU pins are unconfigured. Configure both drivers before enabling motion. Disconnect power before changing motor wiring; check regenerative voltage under the intended braking conditions.
+
+*Design-based hardware summary, 27 November 2026. Sources: [BOM](BOM_ESP32_S3_DualStepper_2026_11_27.csv), [schematic](ESP32_S3_DualStepper.kicad_sch) and [PCB layout](ESP32_S3_DualStepper.kicad_pcb). Dimensions exclude connector and component overhang.*
