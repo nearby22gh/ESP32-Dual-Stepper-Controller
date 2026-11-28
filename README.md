@@ -4,7 +4,7 @@ An ESP32-S3-based dual-channel stepper motor controller designed for positioning
 
 The schematic and two-layer PCB were developed in KiCad. This repository presents the hardware design as an embedded electronics and PCB design reference project.
 
-![ESP32-S3 DualStepper — 3D perspective](images/pcb_3d_perspective.png)
+![ESP32-S3 DualStepper — 3D perspective](images/pcb_render.png)
 
 ## Key Features
 
