@@ -91,6 +91,11 @@ flowchart LR
 
 ![PCB component placement](images/pcb_place.png)
 
+
+### JLCPCB order
+
+![JLCPCB order details](images/jlcpcb.png)
+
 ### PCB Stackup
 
 | Layer | Material / nominal thickness |
